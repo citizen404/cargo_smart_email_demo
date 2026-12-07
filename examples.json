@@ -1,0 +1,46 @@
+[
+    {
+        "description": "Русский, релевантный запрос",
+        "email": "Добрый день! Нужно перевезти стройматериалы из Самары в Москву на следующей неделе. Вес около 12 тонн.",
+        "expected_json": {
+            "status": "relevant",
+            "route": "Самара - Москва",
+            "date": "на следующей неделе",
+            "weight": "12 тонн",
+            "cargo_type": "стройматериалы"
+        }
+    },
+    {
+        "description": "English, relevant request",
+        "email": "Hi, looking for a truck to move 500kg of electronics from Berlin to Warsaw ASAP. Please send quotes.",
+        "expected_json": {
+            "status": "relevant",
+            "route": "Berlin - Warsaw",
+            "date": "ASAP",
+            "weight": "500kg",
+            "cargo_type": "electronics"
+        }
+    },
+    {
+        "description": "Подозрение / Уточнение условий",
+        "email": "Здравствуйте, а вы возите рефрижераторы в Казахстан? Нам в будущем может понадобиться.",
+        "expected_json": {
+            "status": "suspect",
+            "route": "в Казахстан",
+            "date": null,
+            "weight": null,
+            "cargo_type": "грузы для рефрижератора"
+        }
+    },
+    {
+        "description": "Спам / Не релевантно",
+        "email": "Предлагаем услуги по продвижению вашего сайта в топ-10 Яндекс и Google!",
+        "expected_json": {
+            "status": "not_relevant",
+            "route": null,
+            "date": null,
+            "weight": null,
+            "cargo_type": null
+        }
+    }
+]
